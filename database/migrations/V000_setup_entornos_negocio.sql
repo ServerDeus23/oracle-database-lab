@@ -1,0 +1,4 @@
+WHENEVER SQLERROR CONTINUE
+CREATE TABLESPACE tbs_negocio DATAFILE 'tbs_negocio01.dbf' SIZE 50M AUTOEXTEND ON NEXT 25M MAXSIZE 500M;
+SELECT tablespace_name, status FROM dba_tablespaces WHERE tablespace_name = 'TBS_NEGOCIO';
+EXIT
