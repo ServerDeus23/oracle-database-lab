@@ -1,0 +1,26 @@
+== 1. Descargar una imagen ligera ==
+3.20: Pulling from library/alpine
+Digest: sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+Status: Image is up to date for alpine:3.20
+docker.io/library/alpine:3.20
+
+== 2. Listar imagenes locales ==
+IMAGE                                                ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:3.20                                          d9e853e87e55       12.2MB         3.71MB   U    
+container-registry.oracle.com/database/free:latest   f988b0c04c4c       13.8GB         3.71GB   U    
+hello-world:latest                                   5e2309035332       25.9kB         9.49kB   U    
+nginx:alpine                                         df221db836e1       94.4MB         27.2MB        
+pipeline-tfg:latest                                  bcc7f2e91272       1.79GB          488MB        
+ubuntu:22.04                                         4f838adc7181        119MB         31.7MB        
+
+== 3. Contenedor efimero (--rm) ==
+Linux 82e1812a3094 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 Linux
+
+== 4. Contenedor en segundo plano con nombre ==
+7d466b51b016978ffea0931b897359f20aec1a2f8f94acb998083d0b60e3140c
+CONTAINER ID   IMAGE          COMMAND                  CREATED         STATUS         PORTS     NAMES
+7d466b51b016   nginx:alpine   "/docker-entrypoint.…"   4 seconds ago   Up 2 seconds   80/tcp    prueba-nginx
+
+== 5. Ver logs y limpiar el contenedor de prueba ==
+prueba-nginx
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
