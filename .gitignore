@@ -1,2 +1,6 @@
 config/.env
 backups/
+<<<<<<< HEAD
+logs/
+=======
+>>>>>>> origin/main

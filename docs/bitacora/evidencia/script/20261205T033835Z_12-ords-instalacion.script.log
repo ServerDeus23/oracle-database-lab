@@ -1,0 +1,24 @@
+== Descargando e instalando ORDS en Ubuntu (/opt/oracle/ords) ==
+== Configurando ORDS contra localhost:1521/FREEPDB1 ==
+
+ORDS: Release 26.3 Production on Sat Dec 05 03:38:42 2026
+
+Copyright (c) 2010, 2026, Oracle.
+
+Configuration:
+  /opt/oracle/ords-config
+
+Oracle REST Data Services - Non-Interactive Install
+
+Retrieving information.
+The setting named: db.connectionType was set to: basic in configuration: default
+The setting named: db.hostname was set to: localhost in configuration: default
+The setting named: db.port was set to: 1521 in configuration: default
+The setting named: db.servicename was set to: FREEPDB1 in configuration: default
+The setting named: plsql.gateway.mode was set to: disabled in configuration: default
+The setting named: db.username was set to: ORDS_PUBLIC_USER in configuration: default
+The setting named: db.password was set to: ****** in configuration: default
+The setting named: feature.sdw was set to: true in configuration: default
+The global setting named: database.api.enabled was set to: true
+The setting named: restEnabledSql.active was set to: true in configuration: default
+The setting named: security.requestValidationFunction was set to: ords_util.authorize_plsql_gateway in configuration: default

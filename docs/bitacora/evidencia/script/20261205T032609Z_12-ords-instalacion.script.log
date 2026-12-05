@@ -1,0 +1,7 @@
+== Descargando e instalando ORDS dentro de oralab-26ai ==
+== Configurando ORDS contra FREEPDB1 ==
+
+Error: ORDS requires Java 17 and above to run.
+       Found Java version .
+       Please set JAVA_HOME to appropriate version and update PATH if necessary.
+

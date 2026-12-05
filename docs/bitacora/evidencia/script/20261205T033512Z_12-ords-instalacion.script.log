@@ -1,0 +1,10 @@
+== Descargando e instalando ORDS en Ubuntu (/opt/oracle/ords) ==
+== Configurando ORDS contra localhost:1521/FREEPDB1 ==
+
+ORDS: Release 26.3 Production on Sat Dec 05 03:35:41 2026
+
+Copyright (c) 2010, 2026, Oracle.
+
+Configuration:
+  /opt/oracle/ords-config
+
