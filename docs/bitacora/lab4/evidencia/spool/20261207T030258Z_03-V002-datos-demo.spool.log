@@ -1,0 +1,31 @@
+
+Session altered.
+
+
+Session altered.
+
+
+Session altered.
+
+  SELECT COUNT(*) INTO v_hay FROM aca_estudiantes;
+                                  *
+ERROR at line 4:
+ORA-06550: line 4, column 35:
+PL/SQL: ORA-00942: table or view does not exist
+ORA-06550: line 4, column 3:
+PL/SQL: SQL Statement ignored
+ORA-06550: line 10, column 15:
+PL/SQL: ORA-00942: table or view does not exist
+ORA-06550: line 10, column 3:
+PL/SQL: SQL Statement ignored
+ORA-06550: line 20, column 15:
+PL/SQL: ORA-00942: table or view does not exist
+ORA-06550: line 20, column 3:
+PL/SQL: SQL Statement ignored
+ORA-06550: line 28, column 10:
+PL/SQL: ORA-00942: table or view does not exist
+ORA-06550: line 24, column 3:
+PL/SQL: SQL Statement ignored
+Help: https://docs.oracle.com/error-help/db/ora-06550/
+
+

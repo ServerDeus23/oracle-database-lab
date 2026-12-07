@@ -1,0 +1,32 @@
+old   1: CREATE USER alumno IDENTIFIED BY "&app_pwd" DEFAULT TABLESPACE users QUOTA UNLIMITED ON users
+new   1: CREATE USER alumno IDENTIFIED BY "Alumno26ai_Lab3Pass" DEFAULT TABLESPACE users QUOTA UNLIMITED ON users
+CREATE USER alumno IDENTIFIED BY "Alumno26ai_Lab3Pass" DEFAULT TABLESPACE users QUOTA UNLIMITED ON users
+            *
+ERROR at line 1:
+ORA-01920: user name 'ALUMNO' conflicts with another user or role name
+Help: https://docs.oracle.com/error-help/db/ora-01920/
+
+
+old   1: ALTER USER alumno IDENTIFIED BY "&app_pwd" ACCOUNT UNLOCK
+new   1: ALTER USER alumno IDENTIFIED BY "Alumno26ai_Lab3Pass" ACCOUNT UNLOCK
+
+User altered.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+PL/SQL procedure successfully completed.
+
+
+PARSING_SCHEMA
+--------------------------------------------------------------------------------
+TYPE	   STATUS
+---------- ------------------------------
+ALUMNO
+BASE_PATH  ENABLED
+
+

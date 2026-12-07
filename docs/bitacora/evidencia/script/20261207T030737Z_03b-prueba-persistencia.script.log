@@ -1,0 +1,47 @@
+== 1. ANTES: entornos de negocio ==
+
+TABLESPACE_NAM FILE_NAME						  MB ONLINE_S
+-------------- -------------------------------------------------- ---------- --------
+TBS_NEGOCIO    /opt/oracle/oradata/FREE/FREEPDB1/tbs_negocio01.db	  50 ONLINE
+	       f
+
+
+OWNER		     TABLAS
+---------------- ----------
+ADMIN_ACADEMIA		  3
+
+ESTUDIANTES ESTADO_FILA_101
+----------- --------------------
+      20000 ACTIVO
+== 2. Parada limpia (SHUTDOWN IMMEDIATE) y borrado del contenedor; el volumen oralab-26ai-data se conserva ==
+Database closed.
+Database dismounted.
+ORACLE instance shut down.
+oralab-26ai
+DRIVER    VOLUME NAME
+local     oralab-26ai-data
+== 3. Recrear el contenedor con la definición corregida ==
+80a1e31cab406921e1c212b7cb6ec659b8bc03683e885bf75083e568e1044d7f
+  t=0s  docker=starting  cdb/pdb=no-disponible
+  t=10s  docker=starting  cdb/pdb=no-disponible
+  t=20s  docker=starting  cdb/pdb=READWRITE/MOUNTED
+  t=30s  docker=starting  cdb/pdb=READWRITE/MOUNTED
+  t=40s  docker=healthy  cdb/pdb=READWRITE/READWRITE
+== 4. DESPUÉS: mismos entornos, mismos datos ==
+
+TABLESPACE_NAM FILE_NAME						  MB ONLINE_S
+-------------- -------------------------------------------------- ---------- --------
+TBS_NEGOCIO    /opt/oracle/oradata/FREE/FREEPDB1/tbs_negocio01.db	  50 ONLINE
+	       f
+
+
+OWNER		     TABLAS
+---------------- ----------
+ADMIN_ACADEMIA		  3
+
+ESTUDIANTES ESTADO_FILA_101
+----------- --------------------
+      20000 ACTIVO
+== 5. Puertos publicados ahora (ya no aparece 8181) ==
+1521/tcp -> 0.0.0.0:1521
+1521/tcp -> [::]:1521

@@ -1,0 +1,44 @@
+== Parte A · Respaldo del Lab 3 ==
+  [OK]    backup backups/20261207T024242Z_lab3-final íntegro
+== Partes A, C y D · Correcciones del Lab 3 ==
+  [FALLO] tablespaces de negocio: hay '', se esperaba '5'  -> repasa Parte C
+  [FALLO] datafiles de negocio fuera de FREE/FREEPDB1: hay '', se esperaba '0'  -> repasa Parte C (03-reubicar)
+  [OK]    archivos cuya ruta real sale del volumen (0)
+  [FALLO] cuentas ADMIN_* con contraseña: hay '', se esperaba '0'  -> repasa Parte D (V003)
+  [FALLO] datos V002 estudiantes/asignaturas/matrículas: hay '', se esperaba '20000/40/60000'  -> repasa Parte D (V002)
+  [OK]    8181 ya no se publica
+== Partes B, E y F · Cuenta de observabilidad, instancia y parámetros ==
+  [FALLO] CDB abierta: hay '', se esperaba 'READWRITE'  -> repasa Parte E
+  [FALLO] FREEPDB1 abierta: hay '', se esperaba 'READWRITE'  -> repasa Parte E (SAVE STATE)
+  [FALLO] C##OPS_RO es común: hay '', se esperaba 'YES'  -> repasa Parte B
+  [FALLO] open_cursors devuelto a su valor: hay '', se esperaba '300'  -> repasa Parte F
+  [FALLO] db_files sin línea pendiente en el SPFILE: hay '', se esperaba 'FALSE'  -> repasa Parte F (RESET)
+== Partes I a N · Contenedores, archivos, bloque, capacidad y filas migradas ==
+  [FALLO] PDB de prueba PDB_LAB4 borrada: hay '', se esperaba '0'  -> repasa Parte I (10-ciclo-vida-pdb)
+  [FALLO] usuarios de prueba *LAB4* borrados: hay '', se esperaba '0'  -> repasa Partes I y M (10-que-ve-cada-usuario, 14-filas-migradas)
+  [FALLO] C##OPS_RO lee el alert log (V_$DIAG_ALERT_EXT): hay '', se esperaba '1'  -> repasa Parte J (11-ampliar-ops-ro)
+  [FALLO] C##OPS_RO sin privilegios ANY de escritura: hay '', se esperaba '0'  -> repasa Parte B (mínimo privilegio)
+  [FALLO] banco de pruebas TBS_LAB4 borrado: hay '', se esperaba '0'  -> repasa Parte M (14-filas-migradas, sección 8)
+  [FALLO] falta el volcado del bloque  -> repasa Parte K (12-bloque.sh)
+== Evidencias ==
+  [OK]    evidencia 00
+  [OK]    evidencia 01
+  [OK]    evidencia 02
+  [OK]    evidencia 03
+  [OK]    evidencia 04
+  [OK]    evidencia 05
+  [OK]    evidencia 06
+  [OK]    evidencia 07
+  [OK]    evidencia 08
+  [OK]    evidencia 09
+  [OK]    evidencia 10
+  [FALLO] falta la evidencia 11  -> repasa la parte correspondiente
+  [OK]    evidencia 12
+  [OK]    evidencia 13
+  [OK]    evidencia 14
+  [OK]    evidencia 15
+  [OK]    PFILE versionado
+  [OK]    config/.env fuera de Git
+  [OK]    backups/ fuera de Git
+
+RESULTADO: 16 FALLO(S). Corrige antes de abrir el PR.

@@ -1,0 +1,23 @@
+
+===== 1. Análisis (parse) DURO frente a BLANDO: 1000 consultas con literales y 1000 con variable de enlace =====
+LITERALES    an??lisis totales =  1004 | duros =  1000 | CPU de an??lisis =  5950 ms | tiempo total =  6640 ms
+BIND (:id)   an??lisis totales =     1 | duros =     1 | CPU de an??lisis =     0 ms | tiempo total =    70 ms
+
+-- Lo que quedó en la shared pool (biblioteca de cursores): V$SQL
+
+ETIQUETA                     CURSORES EJECUCIONES KB_SHARED_POOL
+-------------------------- ---------- ----------- --------------
+con :id                             1        1000             39
+con literales                    1000        1000          38845
+(Si salen menos de 1000 cursores con literales es porque la shared pool ya expulsó (aged out) los más viejos: eso también es coste)
+
+===== 2. La PGA ordena: primero en memoria (óptima) y después forzada a disco (TEMP) =====
+DECLARE
+*
+ERROR at line 1:
+ORA-00904: "M"."FECHA_MATRICULA": invalid identifier
+ORA-06512: at line 8
+ORA-06512: at line 14
+Help: https://docs.oracle.com/error-help/db/ora-00904/
+
+

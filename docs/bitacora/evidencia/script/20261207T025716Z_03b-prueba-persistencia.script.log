@@ -1,0 +1,14 @@
+== 1. ANTES: entornos de negocio ==
+
+TABLESPACE_NAM FILE_NAME						  MB ONLINE_S
+-------------- -------------------------------------------------- ---------- --------
+TBS_NEGOCIO    /opt/oracle/oradata/FREE/FREEPDB1/tbs_negocio01.db	  50 ONLINE
+	       f
+
+SELECT (SELECT COUNT(*) FROM admin_academia.aca_estudiantes) AS estudiantes,
+                                            *
+ERROR at line 1:
+ORA-00942: table or view "ADMIN_ACADEMIA"."ACA_ESTUDIANTES" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
