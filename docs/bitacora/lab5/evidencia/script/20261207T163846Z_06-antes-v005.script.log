@@ -1,0 +1,28 @@
+
+Session altered.
+
+===== 1. Carga de lectura objetivo (3 consultas del protocolo) =====
+q_ped_estado_fec	       filas=	   1 lecturas l??gicas=    113 f??sicas=    0	 13.6 ms
+			       plan: SORT AGGREGATE > TABLE ACCESS BY INDEX ROWID BATCHED PEDIDO > INDEX RANGE SCAN IX_PED_FECHA
+
+PL/SQL procedure successfully completed.
+
+q_cli_apellidos 	       filas=	1045 lecturas l??gicas=   1341 f??sicas=    0	 10.4 ms
+			       plan: TABLE ACCESS FULL CLIENTE
+
+PL/SQL procedure successfully completed.
+
+q_hist_cli_ord		       filas=	   5 lecturas l??gicas=     15 f??sicas=    0	   .4 ms
+			       plan: COUNT STOPKEY > VIEW > SORT ORDER BY STOPKEY > TABLE ACCESS BY INDEX ROWID BATCHED PEDIDO > INDEX RANGE SCAN IX_PED_CLIENTE
+
+PL/SQL procedure successfully completed.
+
+===== 2. Coste de escritura DML (1.000 INSERT en PEDIDO y 1.000 INSERT en CLIENTE) =====
+dml_ins_1000_ped	       filas=  1000 lecturas l??gicas=	 2211 bloques modificados=   147 redo=	 170 KB   15.3 ms -> por fila: .1 bloques, 174 bytes de redo
+
+PL/SQL procedure successfully completed.
+
+dml_ins_1000_cli	       filas=  1000 lecturas l??gicas=	  329 bloques modificados=   272 redo=	 266 KB   19.7 ms -> por fila: .3 bloques, 273 bytes de redo
+
+PL/SQL procedure successfully completed.
+

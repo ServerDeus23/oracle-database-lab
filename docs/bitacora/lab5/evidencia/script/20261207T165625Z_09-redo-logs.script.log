@@ -1,0 +1,33 @@
+===== 1. Estado inicial de grupos y miembros de Online Redo Log =====
+
+    GROUP#    THREAD#  SEQUENCE#         MB    MEMBERS ARC STATUS       FIRST_CHANGE#
+---------- ---------- ---------- ---------- ---------- --- ------------ -------------
+         1          1          7        200          2 YES INACTIVE           5297836
+         2          1         10        200          2 NO  CURRENT            5311351
+         3          1          9        200          2 YES INACTIVE           5311342
+
+    GROUP# STATUS       TYPE    MEMBER
+---------- ------------ ------- -----------------------------------------------------------------
+         1 INVALID      ONLINE  /opt/oracle/oradata/FREE/multiplex_redo/redo01b.log
+         1              ONLINE  /opt/oracle/oradata/FREE/redo01.log
+         2              ONLINE  /opt/oracle/oradata/FREE/multiplex_redo/redo02b.log
+         2              ONLINE  /opt/oracle/oradata/FREE/redo02.log
+         3              ONLINE  /opt/oracle/oradata/FREE/multiplex_redo/redo03b.log
+         3              ONLINE  /opt/oracle/oradata/FREE/redo03.log
+===== 2. Multiplexar cada grupo a 2 miembros en ruta separada =====
+===== 3. Estado final tras switch logfile y checkpoint (2 miembros por grupo) =====
+
+    GROUP#    THREAD#  SEQUENCE#         MB    MEMBERS ARC STATUS       FIRST_CHANGE#
+---------- ---------- ---------- ---------- ---------- --- ------------ -------------
+         1          1         11        200          2 YES INACTIVE           5311434
+         2          1         13        200          2 NO  CURRENT            5311452
+         3          1         12        200          2 YES INACTIVE           5311443
+
+    GROUP# STATUS       TYPE    MEMBER
+---------- ------------ ------- -----------------------------------------------------------------
+         1              ONLINE  /opt/oracle/oradata/FREE/multiplex_redo/redo01b.log
+         1              ONLINE  /opt/oracle/oradata/FREE/redo01.log
+         2              ONLINE  /opt/oracle/oradata/FREE/multiplex_redo/redo02b.log
+         2              ONLINE  /opt/oracle/oradata/FREE/redo02.log
+         3              ONLINE  /opt/oracle/oradata/FREE/multiplex_redo/redo03b.log
+         3              ONLINE  /opt/oracle/oradata/FREE/redo03.log

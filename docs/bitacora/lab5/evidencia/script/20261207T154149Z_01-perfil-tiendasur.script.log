@@ -1,0 +1,31 @@
+
+===== 1. Tablas: r filas, b bloques, R bytes por fila y bfr =====
+
+TABLE_NAME            R          B    R_BYTES        BFR         MB LAST_ANALYZED
+------------ ---------- ---------- ---------- ---------- ---------- ----------------
+CLIENTE          100000       1368         91         73         11 2026-12-07 15:41
+PEDIDO          1000000       5284         32        189         42 2026-12-07 15:41
+
+===== 2. Índices heredados =====
+
+TABLE_NAME   INDEX_NAME           UNIQUENES     ALTURA      HOJAS     CLAVES         CF
+------------ -------------------- --------- ---------- ---------- ---------- ----------
+CLIENTE      IX_CLI_PAIS_CIUDAD   NONUNIQUE          2        316        189      44277
+CLIENTE      PK_CLIENTE           UNIQUE             2        187     100000       1330
+CLIENTE      UX_CLI_EMAIL         UNIQUE             3        501     100000      20063
+PEDIDO       IX_PED_CLIENTE       NONUNIQUE          3       2216     100816     999043
+PEDIDO       IX_PED_FECHA         NONUNIQUE          3       2653    1000000       5204
+PEDIDO       IX_PED_IMPORTE       NONUNIQUE          3       2205      48920     998027
+PEDIDO       PK_PEDIDO            UNIQUE             3       1875    1000000       5204
+
+===== 3. Los sesgos que dan juego a las consultas Q1-Q16 =====
+
+DATO                                      PCT
+---------------------------------- ----------
+cliente pais = ES                        60.1
+cliente ciudad = Lorca                    .06
+cliente apellidos LIKE Gonz%                1
+pedido estado = P                           2
+pedido estado = E                           5
+pedido estado = C                        90.2
+pedido estado = D                         2.8

@@ -1,0 +1,173 @@
+
+Recovery Manager: Release 23.26.3.0.0 - Production on Mon Dec 7 17:03:08 2026
+Version 23.26.3.0.0
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: FREE (DBID=1509902213)
+
+RMAN> CONFIGURE RETENTION POLICY TO RECOVERY WINDOW OF 7 DAYS;
+using target database control file instead of recovery catalog
+new RMAN configuration parameters:
+CONFIGURE RETENTION POLICY TO RECOVERY WINDOW OF 7 DAYS;
+new RMAN configuration parameters are successfully stored
+
+
+RMAN> CONFIGURE CONTROLFILE AUTOBACKUP ON;
+new RMAN configuration parameters:
+CONFIGURE CONTROLFILE AUTOBACKUP ON;
+new RMAN configuration parameters are successfully stored
+
+
+RMAN> SHOW ALL;
+RMAN configuration parameters for database with db_unique_name FREE are:
+CONFIGURE RETENTION POLICY TO RECOVERY WINDOW OF 7 DAYS;
+CONFIGURE BACKUP OPTIMIZATION OFF; # default
+CONFIGURE DEFAULT DEVICE TYPE TO DISK; # default
+CONFIGURE CONTROLFILE AUTOBACKUP ON;
+CONFIGURE CONTROLFILE AUTOBACKUP FORMAT FOR DEVICE TYPE DISK TO '%F'; # default
+CONFIGURE DEVICE TYPE DISK PARALLELISM 1 BACKUP TYPE TO BACKUPSET; # default
+CONFIGURE DATAFILE BACKUP COPIES FOR DEVICE TYPE DISK TO 1; # default
+CONFIGURE ARCHIVELOG BACKUP COPIES FOR DEVICE TYPE DISK TO 1; # default
+CONFIGURE MAXSETSIZE TO UNLIMITED; # default
+CONFIGURE ENCRYPTION FOR DATABASE OFF; # default
+CONFIGURE ENCRYPTION ALGORITHM 'AES256'; # default
+CONFIGURE COMPRESSION ALGORITHM 'BASIC' AS OF RELEASE 'DEFAULT' OPTIMIZE FOR LOAD TRUE ; # default
+CONFIGURE RMAN OUTPUT TO KEEP FOR 7 DAYS; # default
+CONFIGURE ARCHIVELOG DELETION POLICY TO NONE; # default
+CONFIGURE SNAPSHOT CONTROLFILE NAME TO '/opt/oracle/product/26ai/dbhomeFree/dbs/snapcf_FREE.f'; # default
+
+
+RMAN> BACKUP AS COMPRESSED BACKUPSET DATABASE PLUS ARCHIVELOG DELETE INPUT;
+
+Starting backup at 07-DEC-26
+current log archived
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=219 device type=DISK
+channel ORA_DISK_1: starting compressed archived log backup set
+channel ORA_DISK_1: specifying archived log(s) in backup set
+input archived log thread=1 sequence=1 RECID=1 STAMP=1251168919
+input archived log thread=1 sequence=2 RECID=2 STAMP=1251212639
+input archived log thread=1 sequence=3 RECID=3 STAMP=1251214284
+input archived log thread=1 sequence=4 RECID=4 STAMP=1251343967
+input archived log thread=1 sequence=5 RECID=5 STAMP=1251382425
+input archived log thread=1 sequence=6 RECID=6 STAMP=1251387686
+input archived log thread=1 sequence=7 RECID=9 STAMP=1251392124
+input archived log thread=1 sequence=8 RECID=7 STAMP=1251392117
+input archived log thread=1 sequence=9 RECID=8 STAMP=1251392117
+input archived log thread=1 sequence=10 RECID=10 STAMP=1251392186
+input archived log thread=1 sequence=11 RECID=11 STAMP=1251392186
+input archived log thread=1 sequence=12 RECID=12 STAMP=1251392186
+input archived log thread=1 sequence=13 RECID=13 STAMP=1251392293
+input archived log thread=1 sequence=14 RECID=14 STAMP=1251392488
+input archived log thread=1 sequence=15 RECID=15 STAMP=1251392605
+channel ORA_DISK_1: starting piece 1 at 07-DEC-26
+channel ORA_DISK_1: finished piece 1 at 07-DEC-26
+piece handle=/opt/oracle/oradata/FREE/fra/FREE/backupset/2026_12_07/o1_mf_annnn_TAG20261207T170326_okfspzdo_.bkp tag=TAG20261207T170326 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:01:35
+channel ORA_DISK_1: deleting archived log(s)
+archived log file name=/opt/oracle/product/26ai/dbhomeFree/dbs/arch1_1_1237845575.dbf RECID=1 STAMP=1251168919
+archived log file name=/opt/oracle/product/26ai/dbhomeFree/dbs/arch1_2_1237845575.dbf RECID=2 STAMP=1251212639
+archived log file name=/opt/oracle/product/26ai/dbhomeFree/dbs/arch1_3_1237845575.dbf RECID=3 STAMP=1251214284
+archived log file name=/opt/oracle/product/26ai/dbhomeFree/dbs/arch1_4_1237845575.dbf RECID=4 STAMP=1251343967
+archived log file name=/opt/oracle/product/26ai/dbhomeFree/dbs/arch1_5_1237845575.dbf RECID=5 STAMP=1251382425
+archived log file name=/opt/oracle/product/26ai/dbhomeFree/dbs/arch1_6_1237845575.dbf RECID=6 STAMP=1251387686
+archived log file name=/opt/oracle/product/26ai/dbhomeFree/dbs/arch1_7_1237845575.dbf RECID=9 STAMP=1251392124
+archived log file name=/opt/oracle/product/26ai/dbhomeFree/dbs/arch1_8_1237845575.dbf RECID=7 STAMP=1251392117
+archived log file name=/opt/oracle/product/26ai/dbhomeFree/dbs/arch1_9_1237845575.dbf RECID=8 STAMP=1251392117
+archived log file name=/opt/oracle/product/26ai/dbhomeFree/dbs/arch1_10_1237845575.dbf RECID=10 STAMP=1251392186
+archived log file name=/opt/oracle/product/26ai/dbhomeFree/dbs/arch1_11_1237845575.dbf RECID=11 STAMP=1251392186
+archived log file name=/opt/oracle/product/26ai/dbhomeFree/dbs/arch1_12_1237845575.dbf RECID=12 STAMP=1251392186
+archived log file name=/opt/oracle/product/26ai/dbhomeFree/dbs/arch1_13_1237845575.dbf RECID=13 STAMP=1251392293
+archived log file name=/opt/oracle/oradata/FREE/fra/FREE/archivelog/2026_12_07/o1_mf_1_14_okfsm8hp_.arc RECID=14 STAMP=1251392488
+archived log file name=/opt/oracle/oradata/FREE/fra/FREE/archivelog/2026_12_07/o1_mf_1_15_okfspxj6_.arc RECID=15 STAMP=1251392605
+Finished backup at 07-DEC-26
+
+Starting backup at 07-DEC-26
+using channel ORA_DISK_1
+channel ORA_DISK_1: starting compressed full datafile backup set
+channel ORA_DISK_1: specifying datafile(s) in backup set
+input datafile file number=00001 name=/opt/oracle/oradata/FREE/system01.dbf
+input datafile file number=00003 name=/opt/oracle/oradata/FREE/sysaux01.dbf
+input datafile file number=00011 name=/opt/oracle/oradata/FREE/undotbs01.dbf
+input datafile file number=00007 name=/opt/oracle/oradata/FREE/users01.dbf
+channel ORA_DISK_1: starting piece 1 at 07-DEC-26
+channel ORA_DISK_1: finished piece 1 at 07-DEC-26
+piece handle=/opt/oracle/oradata/FREE/fra/FREE/backupset/2026_12_07/o1_mf_nnndf_TAG20261207T170505_okfst4j4_.bkp tag=TAG20261207T170505 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:01:46
+channel ORA_DISK_1: starting compressed full datafile backup set
+channel ORA_DISK_1: specifying datafile(s) in backup set
+input datafile file number=00013 name=/opt/oracle/oradata/FREE/FREEPDB1/sysaux01.dbf
+input datafile file number=00012 name=/opt/oracle/oradata/FREE/FREEPDB1/system01.dbf
+input datafile file number=00026 name=/opt/oracle/oradata/FREE/FREEPDB1/tiendasur01.dbf
+input datafile file number=00014 name=/opt/oracle/oradata/FREE/FREEPDB1/undotbs01.dbf
+input datafile file number=00015 name=/opt/oracle/oradata/FREE/FREEPDB1/users01.dbf
+input datafile file number=00016 name=/opt/oracle/oradata/FREE/FREEPDB1/tbs_negocio01.dbf
+input datafile file number=00021 name=/opt/oracle/oradata/FREE/FREEPDB1/tbs_academia01.dbf
+input datafile file number=00022 name=/opt/oracle/oradata/FREE/FREEPDB1/tbs_clinica01.dbf
+input datafile file number=00023 name=/opt/oracle/oradata/FREE/FREEPDB1/tbs_fintech01.dbf
+input datafile file number=00024 name=/opt/oracle/oradata/FREE/FREEPDB1/tbs_logistica01.dbf
+input datafile file number=00025 name=/opt/oracle/oradata/FREE/FREEPDB1/tbs_retail01.dbf
+channel ORA_DISK_1: starting piece 1 at 07-DEC-26
+channel ORA_DISK_1: finished piece 1 at 07-DEC-26
+piece handle=/opt/oracle/oradata/FREE/fra/FREE/55E54F210F100828E0630B00580ADFD0/backupset/2026_12_07/o1_mf_nnndf_TAG20261207T170505_okfsxhps_.bkp tag=TAG20261207T170505 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:01:16
+channel ORA_DISK_1: starting compressed full datafile backup set
+channel ORA_DISK_1: specifying datafile(s) in backup set
+input datafile file number=00004 name=/opt/oracle/oradata/FREE/pdbseed/sysaux01.dbf
+input datafile file number=00002 name=/opt/oracle/oradata/FREE/pdbseed/system01.dbf
+input datafile file number=00009 name=/opt/oracle/oradata/FREE/pdbseed/undotbs01.dbf
+channel ORA_DISK_1: starting piece 1 at 07-DEC-26
+channel ORA_DISK_1: finished piece 1 at 07-DEC-26
+piece handle=/opt/oracle/oradata/FREE/fra/FREE/55E26E818ABB346CE063499B5E643C8D/backupset/2026_12_07/o1_mf_nnndf_TAG20261207T170505_okfsztd7_.bkp tag=TAG20261207T170505 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:36
+Finished backup at 07-DEC-26
+
+Starting backup at 07-DEC-26
+current log archived
+using channel ORA_DISK_1
+channel ORA_DISK_1: starting compressed archived log backup set
+channel ORA_DISK_1: specifying archived log(s) in backup set
+input archived log thread=1 sequence=16 RECID=16 STAMP=1251392926
+channel ORA_DISK_1: starting piece 1 at 07-DEC-26
+channel ORA_DISK_1: finished piece 1 at 07-DEC-26
+piece handle=/opt/oracle/oradata/FREE/fra/FREE/backupset/2026_12_07/o1_mf_annnn_TAG20261207T170847_okft0zjh_.bkp tag=TAG20261207T170847 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:01
+channel ORA_DISK_1: deleting archived log(s)
+archived log file name=/opt/oracle/oradata/FREE/fra/FREE/archivelog/2026_12_07/o1_mf_1_16_okft0xyy_.arc RECID=16 STAMP=1251392926
+Finished backup at 07-DEC-26
+
+Starting Control File and SPFILE Autobackup at 07-DEC-26
+piece handle=/opt/oracle/oradata/FREE/fra/FREE/autobackup/2026_12_07/o1_mf_s_1251392929_okft1310_.bkp comment=NONE
+Finished Control File and SPFILE Autobackup at 07-DEC-26
+
+
+RMAN> LIST BACKUP SUMMARY;
+
+List of Backups
+===============
+Key     TY LV S Device Type Completion Time #Pieces #Copies Compressed Tag
+------- -- -- - ----------- --------------- ------- ------- ---------- ---
+1       B  F  A DISK        05-DEC-26       1       1       NO         TAG20261205T031504
+2       B  F  A DISK        07-DEC-26       1       1       NO         TAG20261207T023914
+3       B  F  A DISK        07-DEC-26       1       1       NO         TAG20261207T034304
+4       B  F  A DISK        07-DEC-26       1       1       NO         TAG20261207T142341
+5       B  F  A DISK        07-DEC-26       1       1       NO         TAG20261207T154620
+6       B  F  A DISK        07-DEC-26       1       1       NO         TAG20261207T170249
+7       B  A  A DISK        07-DEC-26       1       1       YES        TAG20261207T170326
+8       B  F  A DISK        07-DEC-26       1       1       YES        TAG20261207T170505
+9       B  F  A DISK        07-DEC-26       1       1       YES        TAG20261207T170505
+10      B  F  A DISK        07-DEC-26       1       1       YES        TAG20261207T170505
+11      B  A  A DISK        07-DEC-26       1       1       YES        TAG20261207T170847
+12      B  F  A DISK        07-DEC-26       1       1       NO         TAG20261207T170849
+
+
+RMAN> REPORT OBSOLETE;
+RMAN retention policy will be applied to the command
+RMAN retention policy is set to recovery window of 7 days
+no obsolete backups found
+
+
+RMAN> EXIT;
+
+Recovery Manager complete.

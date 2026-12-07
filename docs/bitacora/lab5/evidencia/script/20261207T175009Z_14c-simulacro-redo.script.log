@@ -1,0 +1,78 @@
+===== ESCENARIO C: Perdida de un miembro de Online Redo Log multiplexado (RPO=0) =====
+Grupo INACTIVE objetivo: 1 | Miembro a eliminar: /opt/oracle/oradata/FREE/multiplex_redo/redo01b.log
+1. Simulando perdida fisica del miembro multiplexado /opt/oracle/oradata/FREE/multiplex_redo/redo01b.log...
+CONFIRMADO: miembro redo ausente en disco
+2. Forzando LOG SWITCH para que Oracle detecte el miembro ausente (INVALID)...
+
+System altered.
+
+
+    GROUP# STATUS
+---------- -------
+MEMBER
+--------------------------------------------------------------------------------
+	 1
+/opt/oracle/oradata/FREE/multiplex_redo/redo01b.log
+
+	 1
+/opt/oracle/oradata/FREE/redo01.log
+
+	 2
+/opt/oracle/oradata/FREE/multiplex_redo/redo02b.log
+
+
+    GROUP# STATUS
+---------- -------
+MEMBER
+--------------------------------------------------------------------------------
+	 2
+/opt/oracle/oradata/FREE/redo02.log
+
+	 3
+/opt/oracle/oradata/FREE/multiplex_redo/redo03b.log
+
+	 3
+/opt/oracle/oradata/FREE/redo03.log
+
+
+6 rows selected.
+
+3. Volcando checkpoint (ACTIVE -> INACTIVE) y regenerando miembro con ALTER DATABASE CLEAR LOGFILE GROUP 1...
+
+System altered.
+
+
+Database altered.
+
+
+    GROUP# STATUS
+---------- -------
+MEMBER
+--------------------------------------------------------------------------------
+	 1
+/opt/oracle/oradata/FREE/multiplex_redo/redo01b.log
+
+	 1
+/opt/oracle/oradata/FREE/redo01.log
+
+	 2
+/opt/oracle/oradata/FREE/multiplex_redo/redo02b.log
+
+
+    GROUP# STATUS
+---------- -------
+MEMBER
+--------------------------------------------------------------------------------
+	 2
+/opt/oracle/oradata/FREE/redo02.log
+
+	 3
+/opt/oracle/oradata/FREE/multiplex_redo/redo03b.log
+
+	 3
+/opt/oracle/oradata/FREE/redo03.log
+
+
+6 rows selected.
+
+RESULTADO ESCENARIO C: RTO=2s | RPO=0 (la instancia nunca cayo gracias al miembro multiplexado superviviente)

@@ -1,0 +1,202 @@
+===== ESCENARIO D: Error logico humano y PDB PITR con RMAN (RPO controlado > 0) =====
+1. Creando tabla critica TIENDASUR.AUDITORIA_CIERRE (5000 filas) y capturando SCN previo al desastre...
+SCN bueno capturado antes del error humano: 5324087
+2. Simulando error humano irreversible por Flashback Drop: DROP TABLE tiendasur.auditoria_cierre PURGE...
+
+Session altered.
+
+
+Table dropped.
+
+3. Ejecutando PDB Point-In-Time Recovery (PITR) hasta SCN 5324087 con RMAN...
+
+Recovery Manager: Release 23.26.3.0.0 - Production on Mon Dec 7 17:52:18 2026
+Version 23.26.3.0.0
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: FREE (DBID=1509902213)
+
+RMAN> SQL 'ALTER PLUGGABLE DATABASE FREEPDB1 CLOSE IMMEDIATE';
+using target database control file instead of recovery catalog
+sql statement: ALTER PLUGGABLE DATABASE FREEPDB1 CLOSE IMMEDIATE
+
+
+RMAN> RUN {
+2>   SET UNTIL SCN 5324087;
+3>   RESTORE PLUGGABLE DATABASE FREEPDB1;
+4>   RECOVER PLUGGABLE DATABASE FREEPDB1 AUXILIARY DESTINATION '/opt/oracle/oradata/FREE/fra';
+5> }
+executing command: SET until clause (SCN)
+
+Starting restore at 07-DEC-26
+List of Pluggable Database Incarnations
+DB Key  PDB Key PDBInc Key DBInc Key   PDB Name   Status     Inc SCN           Inc Time           Begin Reset SCN   Begin Reset Time
+------- ------- --------   ---------   -------    --------  ---------------   ------------------  ---------------  ------------------
+2       3        0          2          FREEPDB1   CURRENT    2084882          05-JUL-26            2084882          05-JUL-26            
+End Reset SCN:2084882          End Reset Time:05-JUL-26        Guid:55E54F210F100828E0630B00580ADFD0
+1       3        0          1          FREEPDB1   PARENT     1                05-JUL-26            1                05-JUL-26            
+End Reset SCN:1                End Reset Time:05-JUL-26        Guid:55E54F210F100828E0630B00580ADFD0
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=227 device type=DISK
+
+channel ORA_DISK_1: starting datafile backup set restore
+channel ORA_DISK_1: specifying datafile(s) to restore from backup set
+channel ORA_DISK_1: restoring datafile 00012 to /opt/oracle/oradata/FREE/FREEPDB1/system01.dbf
+channel ORA_DISK_1: restoring datafile 00013 to /opt/oracle/oradata/FREE/FREEPDB1/sysaux01.dbf
+channel ORA_DISK_1: restoring datafile 00014 to /opt/oracle/oradata/FREE/FREEPDB1/undotbs01.dbf
+channel ORA_DISK_1: restoring datafile 00015 to /opt/oracle/oradata/FREE/FREEPDB1/users01.dbf
+channel ORA_DISK_1: restoring datafile 00016 to /opt/oracle/oradata/FREE/FREEPDB1/tbs_negocio01.dbf
+channel ORA_DISK_1: restoring datafile 00021 to /opt/oracle/oradata/FREE/FREEPDB1/tbs_academia01.dbf
+channel ORA_DISK_1: restoring datafile 00022 to /opt/oracle/oradata/FREE/FREEPDB1/tbs_clinica01.dbf
+channel ORA_DISK_1: restoring datafile 00023 to /opt/oracle/oradata/FREE/FREEPDB1/tbs_fintech01.dbf
+channel ORA_DISK_1: restoring datafile 00024 to /opt/oracle/oradata/FREE/FREEPDB1/tbs_logistica01.dbf
+channel ORA_DISK_1: restoring datafile 00025 to /opt/oracle/oradata/FREE/FREEPDB1/tbs_retail01.dbf
+channel ORA_DISK_1: restoring datafile 00026 to /opt/oracle/oradata/FREE/FREEPDB1/tiendasur01.dbf
+channel ORA_DISK_1: reading from backup piece /opt/oracle/oradata/FREE/fra/FREE/55E54F210F100828E0630B00580ADFD0/backupset/2026_12_07/o1_mf_nnndf_TAG20261207T170505_okfsxhps_.bkp
+channel ORA_DISK_1: piece handle=/opt/oracle/oradata/FREE/fra/FREE/55E54F210F100828E0630B00580ADFD0/backupset/2026_12_07/o1_mf_nnndf_TAG20261207T170505_okfsxhps_.bkp tag=TAG20261207T170505
+channel ORA_DISK_1: restored backup piece 1
+channel ORA_DISK_1: restore complete, elapsed time: 00:00:48
+Finished restore at 07-DEC-26
+
+Starting recover at 07-DEC-26
+Auxiliary destination clause is ignored because in-place recovery is possible.
+List of Pluggable Database Incarnations
+DB Key  PDB Key PDBInc Key DBInc Key   PDB Name   Status     Inc SCN           Inc Time           Begin Reset SCN   Begin Reset Time
+------- ------- --------   ---------   -------    --------  ---------------   ------------------  ---------------  ------------------
+2       3        0          2          FREEPDB1   CURRENT    2084882          05-JUL-26            2084882          05-JUL-26            
+End Reset SCN:2084882          End Reset Time:05-JUL-26        Guid:55E54F210F100828E0630B00580ADFD0
+1       3        0          1          FREEPDB1   PARENT     1                05-JUL-26            1                05-JUL-26            
+End Reset SCN:1                End Reset Time:05-JUL-26        Guid:55E54F210F100828E0630B00580ADFD0
+current log archived
+using channel ORA_DISK_1
+
+
+starting media recovery
+
+archived log for thread 1 with sequence 17 is already on disk as file /opt/oracle/oradata/FREE/fra/FREE/archivelog/2026_12_07/o1_mf_1_17_okfwc8vx_.arc
+archived log for thread 1 with sequence 18 is already on disk as file /opt/oracle/oradata/FREE/fra/FREE/archivelog/2026_12_07/o1_mf_1_18_okfwcb6x_.arc
+archived log for thread 1 with sequence 19 is already on disk as file /opt/oracle/oradata/FREE/fra/FREE/archivelog/2026_12_07/o1_mf_1_19_okfwcbdc_.arc
+archived log for thread 1 with sequence 20 is already on disk as file /opt/oracle/oradata/FREE/fra/FREE/archivelog/2026_12_07/o1_mf_1_20_okfwgdvb_.arc
+archived log for thread 1 with sequence 21 is already on disk as file /opt/oracle/oradata/FREE/fra/FREE/archivelog/2026_12_07/o1_mf_1_21_okfwgmpv_.arc
+archived log for thread 1 with sequence 22 is already on disk as file /opt/oracle/oradata/FREE/fra/FREE/archivelog/2026_12_07/o1_mf_1_22_okfwnghq_.arc
+channel ORA_DISK_1: starting archived log restore to default destination
+channel ORA_DISK_1: restoring archived log
+archived log thread=1 sequence=16
+channel ORA_DISK_1: reading from backup piece /opt/oracle/oradata/FREE/fra/FREE/backupset/2026_12_07/o1_mf_annnn_TAG20261207T170847_okft0zjh_.bkp
+channel ORA_DISK_1: piece handle=/opt/oracle/oradata/FREE/fra/FREE/backupset/2026_12_07/o1_mf_annnn_TAG20261207T170847_okft0zjh_.bkp tag=TAG20261207T170847
+channel ORA_DISK_1: restored backup piece 1
+channel ORA_DISK_1: restore complete, elapsed time: 00:00:01
+recovery status time_needed 2026-12-07 17:06:54
+channel ORA_DISK_1: deleting archived log(s)
+archived log file name=/opt/oracle/oradata/FREE/fra/FREE/archivelog/2026_12_07/o1_mf_1_16_okfwnjp7_.arc RECID=23 STAMP=1251395601
+recovery status time_needed 2026-12-07 17:08:45
+recovery status time_needed 2026-12-07 17:48:24
+recovery status time_needed 2026-12-07 17:48:25
+recovery status time_needed 2026-12-07 17:48:26
+media recovery complete, elapsed time: 00:00:06
+Finished recover at 07-DEC-26
+
+
+RMAN> SQL 'ALTER PLUGGABLE DATABASE FREEPDB1 OPEN RESETLOGS';
+sql statement: ALTER PLUGGABLE DATABASE FREEPDB1 OPEN RESETLOGS
+
+
+RMAN> EXIT;
+
+Recovery Manager complete.
+4. Verificando tabla recuperada (5000 filas) y limpiando tabla temporal de prueba...
+
+Session altered.
+
+
+'FILASRECUPERADASENAUDITORIA_CIERRE='||COUNT(*)
+------------------------------------------------------------------------------
+Filas recuperadas en AUDITORIA_CIERRE=5000
+
+
+Table dropped.
+
+5. Respaldo post-RESETLOGS de FREEPDB1 en FRA para mantener cadena de recuperacion valida...
+
+Recovery Manager: Release 23.26.3.0.0 - Production on Mon Dec 7 17:53:42 2026
+Version 23.26.3.0.0
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: FREE (DBID=1509902213)
+
+RMAN> BACKUP AS COMPRESSED BACKUPSET PLUGGABLE DATABASE FREEPDB1 PLUS ARCHIVELOG DELETE INPUT;
+
+Starting backup at 07-DEC-26
+current log archived
+using target database control file instead of recovery catalog
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=215 device type=DISK
+channel ORA_DISK_1: starting compressed archived log backup set
+channel ORA_DISK_1: specifying archived log(s) in backup set
+input archived log thread=1 sequence=17 RECID=17 STAMP=1251395305
+input archived log thread=1 sequence=18 RECID=18 STAMP=1251395306
+input archived log thread=1 sequence=19 RECID=19 STAMP=1251395306
+input archived log thread=1 sequence=20 RECID=20 STAMP=1251395404
+input archived log thread=1 sequence=21 RECID=21 STAMP=1251395411
+input archived log thread=1 sequence=22 RECID=22 STAMP=1251395598
+input archived log thread=1 sequence=23 RECID=24 STAMP=1251395624
+channel ORA_DISK_1: starting piece 1 at 07-DEC-26
+channel ORA_DISK_1: finished piece 1 at 07-DEC-26
+piece handle=/opt/oracle/oradata/FREE/fra/FREE/backupset/2026_12_07/o1_mf_annnn_TAG20261207T175345_okfwo9o2_.bkp tag=TAG20261207T175345 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:01
+channel ORA_DISK_1: deleting archived log(s)
+archived log file name=/opt/oracle/oradata/FREE/fra/FREE/archivelog/2026_12_07/o1_mf_1_17_okfwc8vx_.arc RECID=17 STAMP=1251395305
+archived log file name=/opt/oracle/oradata/FREE/fra/FREE/archivelog/2026_12_07/o1_mf_1_18_okfwcb6x_.arc RECID=18 STAMP=1251395306
+archived log file name=/opt/oracle/oradata/FREE/fra/FREE/archivelog/2026_12_07/o1_mf_1_19_okfwcbdc_.arc RECID=19 STAMP=1251395306
+archived log file name=/opt/oracle/oradata/FREE/fra/FREE/archivelog/2026_12_07/o1_mf_1_20_okfwgdvb_.arc RECID=20 STAMP=1251395404
+archived log file name=/opt/oracle/oradata/FREE/fra/FREE/archivelog/2026_12_07/o1_mf_1_21_okfwgmpv_.arc RECID=21 STAMP=1251395411
+archived log file name=/opt/oracle/oradata/FREE/fra/FREE/archivelog/2026_12_07/o1_mf_1_22_okfwnghq_.arc RECID=22 STAMP=1251395598
+archived log file name=/opt/oracle/oradata/FREE/fra/FREE/archivelog/2026_12_07/o1_mf_1_23_okfwo89d_.arc RECID=24 STAMP=1251395624
+Finished backup at 07-DEC-26
+
+Starting backup at 07-DEC-26
+using channel ORA_DISK_1
+channel ORA_DISK_1: starting compressed full datafile backup set
+channel ORA_DISK_1: specifying datafile(s) in backup set
+input datafile file number=00013 name=/opt/oracle/oradata/FREE/FREEPDB1/sysaux01.dbf
+input datafile file number=00012 name=/opt/oracle/oradata/FREE/FREEPDB1/system01.dbf
+input datafile file number=00026 name=/opt/oracle/oradata/FREE/FREEPDB1/tiendasur01.dbf
+input datafile file number=00014 name=/opt/oracle/oradata/FREE/FREEPDB1/undotbs01.dbf
+input datafile file number=00015 name=/opt/oracle/oradata/FREE/FREEPDB1/users01.dbf
+input datafile file number=00016 name=/opt/oracle/oradata/FREE/FREEPDB1/tbs_negocio01.dbf
+input datafile file number=00021 name=/opt/oracle/oradata/FREE/FREEPDB1/tbs_academia01.dbf
+input datafile file number=00022 name=/opt/oracle/oradata/FREE/FREEPDB1/tbs_clinica01.dbf
+input datafile file number=00023 name=/opt/oracle/oradata/FREE/FREEPDB1/tbs_fintech01.dbf
+input datafile file number=00024 name=/opt/oracle/oradata/FREE/FREEPDB1/tbs_logistica01.dbf
+input datafile file number=00025 name=/opt/oracle/oradata/FREE/FREEPDB1/tbs_retail01.dbf
+channel ORA_DISK_1: starting piece 1 at 07-DEC-26
+channel ORA_DISK_1: finished piece 1 at 07-DEC-26
+piece handle=/opt/oracle/oradata/FREE/fra/FREE/55E54F210F100828E0630B00580ADFD0/backupset/2026_12_07/o1_mf_nnndf_TAG20261207T175347_okfwod24_.bkp tag=TAG20261207T175347 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:38
+Finished backup at 07-DEC-26
+
+Starting backup at 07-DEC-26
+current log archived
+using channel ORA_DISK_1
+channel ORA_DISK_1: starting compressed archived log backup set
+channel ORA_DISK_1: specifying archived log(s) in backup set
+input archived log thread=1 sequence=24 RECID=25 STAMP=1251395665
+channel ORA_DISK_1: starting piece 1 at 07-DEC-26
+channel ORA_DISK_1: finished piece 1 at 07-DEC-26
+piece handle=/opt/oracle/oradata/FREE/fra/FREE/backupset/2026_12_07/o1_mf_annnn_TAG20261207T175426_okfwpll3_.bkp tag=TAG20261207T175426 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:01
+channel ORA_DISK_1: deleting archived log(s)
+archived log file name=/opt/oracle/oradata/FREE/fra/FREE/archivelog/2026_12_07/o1_mf_1_24_okfwpkww_.arc RECID=25 STAMP=1251395665
+Finished backup at 07-DEC-26
+
+Starting Control File and SPFILE Autobackup at 07-DEC-26
+piece handle=/opt/oracle/oradata/FREE/fra/FREE/autobackup/2026_12_07/o1_mf_s_1251395668_okfwpnoh_.bkp comment=NONE
+Finished Control File and SPFILE Autobackup at 07-DEC-26
+
+
+RMAN> EXIT;
+
+Recovery Manager complete.
+RESULTADO ESCENARIO D: RTO=80s | RPO=controlado hasta SCN 5324087 (PDB PITR + OPEN RESETLOGS)

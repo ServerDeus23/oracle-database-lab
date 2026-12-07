@@ -1,0 +1,41 @@
+===== ESCENARIO B: Perdida de un control file multiplexado (RPO=0) =====
+1. Deteniendo instancia y eliminando /opt/oracle/oradata/FREE/control03.ctl...
+Database closed.
+Database dismounted.
+ORACLE instance shut down.
+CONFIRMADO: control03.ctl ausente en disco
+2. Restaurando copia multiplexada desde /opt/oracle/oradata/FREE/control01.ctl y abriendo base de datos...
+ORACLE instance started.
+
+Total System Global Area 1603398928 bytes
+Fixed Size		    5033232 bytes
+Variable Size		  738197504 bytes
+Database Buffers	  855638016 bytes
+Redo Buffers		    4530176 bytes
+Database mounted.
+Database opened.
+
+NAME
+--------------------------------------------------------------------------------
+STATUS
+-------
+/opt/oracle/oradata/FREE/control01.ctl
+
+
+/opt/oracle/oradata/FREE/control02.ctl
+
+
+/opt/oracle/oradata/FREE/multiplex_ctl/control03.ctl
+
+
+
+
+NAME
+--------------------------------------------------------------------------------
+OPEN_MODE
+----------
+FREEPDB1
+READ WRITE
+
+
+RESULTADO ESCENARIO B: RTO=19s | RPO=0 (restaurado desde copia multiplexada intacta sin RESETLOGS)

@@ -1,0 +1,93 @@
+===== ESCENARIO A: Perdida de datafile TBS_TIENDASUR (RPO=0) =====
+Datafile objetivo: /opt/oracle/oradata/FREE/FREEPDB1/tiendasur01.dbf
+1. Verificando transaccion testigo post-backup en TIENDASUR.CLIENTE...
+
+Session altered.
+
+
+ID_CLIENTE NOMBRE
+---------- ----------------------------------------
+APELLIDOS
+------------------------------------------------------------
+CIUDAD
+----------------------------------------
+    999901 Testigo
+Escenario A
+Murcia
+
+
+2. Simulando fallo de disco: eliminando /opt/oracle/oradata/FREE/FREEPDB1/tiendasur01.dbf...
+CONFIRMADO: datafile ausente en disco
+3. Poniendo TBS_TIENDASUR OFFLINE IMMEDIATE y ejecutando RESTORE + RECOVER con RMAN...
+
+Session altered.
+
+
+Tablespace altered.
+
+
+Recovery Manager: Release 23.26.3.0.0 - Production on Mon Dec 7 17:28:56 2026
+Version 23.26.3.0.0
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: FREE (DBID=1509902213)
+
+RMAN> RESTORE TABLESPACE FREEPDB1:TBS_TIENDASUR;
+Starting restore at 07-DEC-26
+using target database control file instead of recovery catalog
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=224 device type=DISK
+
+channel ORA_DISK_1: starting datafile backup set restore
+channel ORA_DISK_1: specifying datafile(s) to restore from backup set
+channel ORA_DISK_1: restoring datafile 00026 to /opt/oracle/oradata/FREE/FREEPDB1/tiendasur01.dbf
+channel ORA_DISK_1: reading from backup piece /opt/oracle/oradata/FREE/fra/FREE/55E54F210F100828E0630B00580ADFD0/backupset/2026_12_07/o1_mf_nnndf_TAG20261207T170505_okfsxhps_.bkp
+channel ORA_DISK_1: piece handle=/opt/oracle/oradata/FREE/fra/FREE/55E54F210F100828E0630B00580ADFD0/backupset/2026_12_07/o1_mf_nnndf_TAG20261207T170505_okfsxhps_.bkp tag=TAG20261207T170505
+channel ORA_DISK_1: restored backup piece 1
+channel ORA_DISK_1: restore complete, elapsed time: 00:00:35
+Finished restore at 07-DEC-26
+
+
+RMAN> RECOVER TABLESPACE FREEPDB1:TBS_TIENDASUR;
+Starting recover at 07-DEC-26
+using channel ORA_DISK_1
+
+starting media recovery
+media recovery complete, elapsed time: 00:00:03
+
+Finished recover at 07-DEC-26
+
+
+RMAN> EXIT;
+
+Recovery Manager complete.
+
+Session altered.
+
+
+Tablespace altered.
+
+4. Verificando integridad y transaccion testigo post-backup...
+
+Session altered.
+
+
+ID_CLIENTE NOMBRE
+---------- ----------------------------------------
+APELLIDOS
+------------------------------------------------------------
+CIUDAD
+----------------------------------------
+    999901 Testigo
+Escenario A
+Murcia
+
+
+
+1 row deleted.
+
+
+Commit complete.
+
+RESULTADO ESCENARIO A: RTO=51s | RPO=0 (transaccion post-backup recuperada integramente via ARCHIVELOG + Online Redo)

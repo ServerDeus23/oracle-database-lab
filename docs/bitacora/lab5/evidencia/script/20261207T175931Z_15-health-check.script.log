@@ -1,0 +1,48 @@
+===== 1. Estado de CDB, PDBs y modo ARCHIVELOG =====
+
+NAME                                                    OPEN_MODE            LOG_MODE     FLASHBACK_ON       CURRENT_SCN
+------------------------------------------------------- -------------------- ------------ ------------------ -----------
+FREE                                                    READ WRITE           ARCHIVELOG   NO                     5325560
+
+NAME                                                    OPEN_MODE  RES
+------------------------------------------------------- ---------- ---
+FREEPDB1                                                READ WRITE NO
+PDB$SEED                                                READ ONLY  NO
+===== 2. Salud de Control Files y Online Redo Logs multiplexados =====
+
+CONTROLFILES_ACTIVOS
+--------------------
+                   3
+
+    GROUP#    MEMBERS STATUS                  MB MIEMBROS_OK
+---------- ---------- --------------- ---------- -----------
+         1          2 INACTIVE               200           2
+         2          2 CURRENT                200           2
+         3          2 ACTIVE                 200           2
+===== 3. Ocupacion de Fast Recovery Area (FRA) =====
+
+NAME                                                      LIMIT_MB    USED_MB   PCT_USED RECLAIMABLE_MB
+------------------------------------------------------- ---------- ---------- ---------- --------------
+/opt/oracle/oradata/FREE/fra                                  4096     1078.4       26.3              0
+===== 4. Integridad de Datafiles, Tablespaces e Indices de TIENDASUR =====
+
+TABLESPACE_NAME                STATUS          CONTENTS
+------------------------------ --------------- ---------------------
+SYSAUX                         ONLINE          PERMANENT
+SYSTEM                         ONLINE          PERMANENT
+TBS_TIENDASUR                  ONLINE          PERMANENT
+TEMP                           ONLINE          TEMPORARY
+UNDOTBS1                       ONLINE          UNDO
+USERS                          ONLINE          PERMANENT
+
+DATAFILES_OFFLINE_O_RECOVER
+---------------------------
+                          0
+
+STATUS          TOTAL_INDICES
+--------------- -------------
+VALID                      10
+
+  CLIENTES    PEDIDOS
+---------- ----------
+    100000    1000000

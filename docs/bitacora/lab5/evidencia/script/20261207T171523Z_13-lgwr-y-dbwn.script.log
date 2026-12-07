@@ -1,0 +1,20 @@
+
+Session altered.
+
+===== 1. Estadisticas acumuladas de LGWR y DBWn =====
+
+NAME                                               VALUE
+--------------------------------------------- ----------
+DBWR checkpoint buffers written                        0
+dirty buffers inspected                                0
+physical writes                                      328
+redo blocks written                                    0
+redo synch writes                                      4
+redo writes                                            0
+
+EVENT                               TOTAL_WAITS   TOTAL_MS     AVG_MS
+----------------------------------- ----------- ---------- ----------
+log file sync                                 3       34.5       11.5
+===== 2. Demostracion medida: COMMIT escribe REDO (LGWR) y deja bloques sucios en RAM (DBWn diferido) =====
+Bloques sucios PEDIDO: inicial=0 -> tras UPDATE+COMMIT=11 -> tras CHECKPOINT (DBWn)=0
+LGWR redo synch writes delta=0 | DBWR checkpoint buffers written delta=0
