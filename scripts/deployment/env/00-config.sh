@@ -16,3 +16,4 @@ export EVID="docs/bitacora/evidencia"
 # Marca de tiempo ISO 8601 en UTC para nombrar la evidencia: $(ts)
 ts() { date -u +%Y%m%dT%H%M%SZ; }
 export HELPER_IMG="alpine:latest"
+export EVID_LAB5="docs/bitacora/lab5/evidencia" # evidencia del Lab 5
