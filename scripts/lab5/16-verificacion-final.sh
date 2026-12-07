@@ -62,7 +62,7 @@ REC_CNT=$(echo "$MULT_CHECK" | cut -d'|' -f4)
 
 echo "=== 3. Migraciones, Índices y Objetos en FREEPDB1 ==="
 APP_CHECK=$(docker exec -i oralab-26ai sqlplus -s / as sysdba <<'SQL'
-SET HEADING OFF FEEDBACK OFF PAGESIZE 0
+SET ECHO OFF FEEDBACK OFF HEADING OFF PAGESIZE 0 VERIFY OFF
 ALTER SESSION SET CONTAINER = FREEPDB1;
 SELECT (SELECT COUNT(*) FROM tiendasur.schema_version WHERE script_name IN ('V004_carga_masiva_tiendasur.sql','V005_indices_tiendasur.sql')) || '|' ||
        (SELECT COUNT(*) FROM dba_indexes WHERE owner = 'TIENDASUR' AND status <> 'VALID') || '|' ||
@@ -71,7 +71,7 @@ FROM dual;
 EXIT;
 SQL
 )
-APP_CHECK=$(echo "$APP_CHECK" | tr -d '[:space:]')
+APP_CHECK=$(echo "$APP_CHECK" | tr -d ' \r\t' | grep -E '^[0-9]+\|[0-9]+\|[0-9]+$' | tail -n 1)
 MIG_CNT=$(echo "$APP_CHECK" | cut -d'|' -f1)
 INV_IDX=$(echo "$APP_CHECK" | cut -d'|' -f2)
 TOT_IDX=$(echo "$APP_CHECK" | cut -d'|' -f3)
