@@ -1,0 +1,7 @@
+IMAGE                                                ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:3.20                                          d9e853e87e55       12.2MB         3.71MB   U    
+container-registry.oracle.com/database/free:latest   f988b0c04c4c       13.8GB         3.71GB   U    
+hello-world:latest                                   5e2309035332       25.9kB         9.49kB   U    
+nginx:alpine                                         df221db836e1       94.4MB         27.2MB        
+pipeline-tfg:latest                                  bcc7f2e91272       1.79GB          488MB        
+ubuntu:22.04                                         4f838adc7181        119MB         31.7MB        

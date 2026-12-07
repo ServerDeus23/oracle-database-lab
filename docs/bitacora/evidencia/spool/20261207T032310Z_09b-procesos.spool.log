@@ -1,0 +1,58 @@
+SP2-0310: unable to open file "scripts/ops/marca.sql"
+Help: https://docs.oracle.com/error-help/db/sp2-0310/
+Enter value for marca: SP2-0768: Illegal SPOOL command
+Help: https://docs.oracle.com/error-help/db/sp2-0768/
+Usage: SPOOL { <file> | OFF | OUT }
+where <file> is file_name[.ext] [CRE[ATE]|REP[LACE]|APP[END]]
+
+== 1. Cuántos procesos tiene la instancia y de qué tipo ==
+
+TIPO	    PROCESOS_ORACLE PROCESOS_LINUX
+----------- --------------- --------------
+background		 93		60
+servidor		  6		 6
+(si procesos_oracle > procesos_linux: algunos procesos Oracle son HILOS dentro de un mismo proceso Linux, p. ej. SCMN)
+
+== 2. Los procesos obligatorios y los que verás en el examen (v$bgprocess + v$process) ==
+
+PNAME  SPID	DESCRIPTION
+------ -------- ------------------------------------------------
+PMON   1475	process cleanup
+LREG   1535	Listener Registration
+SMON   1527	System Monitor Process
+DBW0   1521	db writer process 0
+LGWR   1523	Redo etc.
+CKPT   1525	checkpoint
+MMON   1541	Manageability Monitor Process
+MMNL   1543	Manageability Monitor Process 2
+RECO   1533	distributed recovery
+ARC0   1664	Archival Process 0
+CJQ0   1942	Job Queue Coordinator
+CLMN   1479	process cleanup
+DIA0   1519	diagnosibility process 0
+DIAG   1505	diagnosibility process
+MMAN   1497	Memory Manager
+PMAN   1517	process manager
+PSP0   1483	process spawner 0
+VKTM   1487	Virtual Keeper of TiMe process
+
+== 3. ¿Hay archivador (ARCn)? En NOARCHIVELOG no debería aparecer ==
+
+PROCESOS_ARCN
+-------------
+	    4
+
+== 4. Mi sesión y el proceso servidor que la atiende (arquitectura de servidor dedicado) ==
+
+       SID    SERIAL# USERNAME	   MACHINE	  PROGRAM			     SPID
+---------- ---------- ------------ -------------- ---------------------------------- --------
+       223	 8543 SYS	   80a1e31cab40   sqlplus@80a1e31cab40 (TNS V1-V3)   2571
+
+== 5. Todas las sesiones de usuario ahora mismo ==
+
+       SID USERNAME	STATUS	 MACHINE	PROGRAM 			   SPID
+---------- ------------ -------- -------------- ---------------------------------- --------
+	61		ACTIVE	 80a1e31cab40	oracle@80a1e31cab40 (J001)	   2044
+       183		ACTIVE	 80a1e31cab40	oracle@80a1e31cab40 (J000)	   2042
+       223 SYS		ACTIVE	 80a1e31cab40	sqlplus@80a1e31cab40 (TNS V1-V3)   2571
+not spooling currently

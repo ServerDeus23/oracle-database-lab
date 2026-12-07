@@ -1,0 +1,10 @@
+Specify a password to be used for database accounts. Oracle recommends that the password entered should be at least 8 characters in length, contain at least 1 uppercase character, 1 lower case character and 1 digit [0-9]. Note that the same password will be used for SYS, SYSTEM and PDBADMIN accounts:
+Confirm the password:
+Configuring Oracle Listener.
+Listener configuration succeeded.
+Configuring Oracle AI Database FREE.
+[FATAL] [DBT-10508] Invalid template file specified (/opt/oracle/product/26ai/dbhomeFree/assistants/dbca/templates/FREE_Database.dbc).
+   CAUSE: The given template path is not a valid file path or the template file is not accessible in the local file system.
+   ACTION: Verify the presence of the template file (/opt/oracle/product/26ai/dbhomeFree/assistants/dbca/templates/FREE_Database.dbc) and ensure it is accessible.
+
+Database configuration failed. Check logs under '/opt/oracle/cfgtoollogs/dbca'.

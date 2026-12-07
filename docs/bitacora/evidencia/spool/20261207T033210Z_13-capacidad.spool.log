@@ -1,0 +1,48 @@
+
+===== 1. ACA_ESTUDIANTES: lo que dicen las estadísticas (r filas, R bytes por fila, b bloques) =====
+
+         R    R_BYTES BLOQUES_BAJO_HWM   PCT_FREE  INI_TRANS BLOQUES_ASIGNADOS    B_BYTES
+---------- ---------- ---------------- ---------- ---------- ----------------- ----------
+     20000         65              244         10          1               256       8192
+
+===== 2. Factor de bloqueo MEDIDO: filas por bloque, contando de verdad =====
+
+BLOQUES_CON_FILAS  MIN_FILAS MEDIA_FILAS  MAX_FILAS
+----------------- ---------- ----------- ----------
+              198         54         101        112
+
+===== 3. Factor de bloqueo CALCULADO y número de páginas (fórmulas de la Unidad 3, 3.1.7) =====
+bfr (Unidad 3)  = floor((8192-96)*(1-10%)/65)        = 112 filas/bloque -> b = ceil(20000/112) = 179 bloques
+bfr (Oracle)    = floor((8192-122)*(1-10%)/(65+2))   = 108 filas/bloque -> b = ceil(20000/108) = 186 bloques
+b real (estad??sticas, bajo la HWM)                           = 244 bloques
+
+===== 4. Banco de medida: tablespace y esquema de pruebas del Lab 4 (dentro del volumen) =====
+
+         R    R_BYTES          B         MB
+---------- ---------- ---------- ----------
+    400000         78       4676       36.5
+
+===== 5. Coste MEDIDO de una lectura lógica, una física aleatoria y una lectura secuencial =====
+5a. L??GICA    : 400000 lecturas l??gicas (4 por b??squeda) en 4940 ms de CPU -> 12.35 ??s por lectura l??gica
+5b. ALEATORIA : 5464 lecturas f??sicas de 1 bloque (??ndice + tabla) en 874.8 ms -> lat = 160.1 ??s por lectura f??sica
+5c. SECUENCIAL: 4597 bloques en 55 peticiones (36 multibloque, ~84 bloques/petici??n) en 94 ms -> Bw = 381 MB/s
+
+5d. PREDICCI??N frente a MEDIDA (Unidad 3, 3.1.8), con b = 4597 bloques:
+    T_secuencial medido               = 94.2 ms
+    T_aleatorio  = b x lat            = 4597 x 160.1 ??s = 736 ms (7.8 veces el secuencial)
+    Con un disco HDD (lat ~ 5 ms)     = 23 s;  con SSD (lat ~ 0,1 ms) = 460 ms
+    c_sec / c_aleat por bloque        = .128
+    Umbral k/r < (1/bfr) x cociente   = (1/86) x .128 = .15 % de las filas: por encima, el recorrido completo gana
+(OJO: en este contenedor la "lectura física" de Oracle la sirve muchas veces la caché de páginas de Linux, no el disco:
+FLUSH BUFFER_CACHE vacía la caché de Oracle, no la del sistema operativo. Por eso lat sale en microsegundos.
+En producción con almacenamiento real se mide igual y sale del orden de 0,1-10 ms: el método es el que importa.)
+
+===== 6. Las mismas latencias vistas por toda la instancia desde el arranque (v$system_event) =====
+
+EVENT                             ESPERAS US_POR_ESPERA
+------------------------------ ---------- -------------
+db file scattered read               1347          2052
+db file sequential read              7107          1421
+direct path read                       18          2507
+('db file sequential read' = lectura física de UN bloque; 'scattered' = multibloque a la caché
+'direct path read' = multibloque a la PGA, saltándose la caché: el "bypass" de la Unidad 3, 3.1.8)

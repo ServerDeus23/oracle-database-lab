@@ -1,0 +1,79 @@
+SP2-0310: unable to open file "scripts/ops/marca.sql"
+Help: https://docs.oracle.com/error-help/db/sp2-0310/
+Enter value for marca: SP2-0768: Illegal SPOOL command
+Help: https://docs.oracle.com/error-help/db/sp2-0768/
+Usage: SPOOL { <file> | OFF | OUT }
+where <file> is file_name[.ext] [CRE[ATE]|REP[LACE]|APP[END]]
+
+== 1. Modelo de gestión de memoria: ¿quién reparte? ==
+
+NAME				     DISPLAY_VALU
+------------------------------------ ------------
+db_cache_size			     0
+memory_size			     0
+memory_target			     0
+pga_aggregate_limit		     2G
+pga_aggregate_target		     512M
+sga_max_size			     1536M
+sga_target			     1536M
+shared_pool_size		     0
+
+== 2. La SGA: el resumen que imprime STARTUP (v$sga) ==
+
+NAME					     MB
+------------------------------------ ----------
+Fixed Size				    4.8
+Variable Size				    704
+Database Buffers			    816
+Redo Buffers				    4.3
+
+== 3. Componentes de la SGA y si se pueden redimensionar (v$sgainfo) ==
+
+NAME					     MB RES
+------------------------------------ ---------- ---
+Maximum SGA Size			 1529.1 No
+Buffer Cache Size			    816 Yes
+Shared Pool Size			    672 Yes
+Startup overhead in Shared Pool 	  222.1 No
+Shared IO Pool Size			     80 Yes
+Free SGA Memory Available		     16
+Large Pool Size 			     16 Yes
+Granule Size				     16 No
+Fixed SGA Size				    4.8 No
+Redo Buffers				    4.3 No
+Data Transfer Cache Size		      0 Yes
+Java Pool Size				      0 Yes
+Vector Memory Area Size 		      0 No
+In-Memory Area Size			      0 No
+Streams Pool Size			      0 Yes
+
+== 4. Reparto dinámico con ASMM: tamaño actual y operaciones de ajuste (v$sga_dynamic_components) ==
+
+COMPONENT			ACTUAL_MB     MIN_MB  FIJADO_MB    AJUSTES
+------------------------------ ---------- ---------- ---------- ----------
+DEFAULT buffer cache		      736	 736	      0 	 0
+shared pool			      672	 672	      0 	 0
+Shared IO Pool			       80	  80	     80 	 0
+large pool			       16	  16	      0 	 0
+
+== 5. Asesor: ¿qué pasaría con otra SGA_TARGET? (factor 1 = tamaño actual) ==
+
+    SGA_MB     FACTOR TIEMPO_BD_ESTIMADO LECTURAS_FISICAS_EST
+---------- ---------- ------------------ --------------------
+       768	   .5		       1		14410
+      1152	  .75		       1		14410
+      1536	    1		       1		14410
+      1920	 1.25		       1		14410
+      2304	  1.5		       1		14410
+      2688	 1.75		       1		14410
+      3072	    2		       1		14410
+
+== 6. La PGA: memoria privada de cada proceso (v$pgastat) ==
+PROMPT
+*
+ERROR at line 8:
+ORA-03405: End of query reached; no additional text should follow.
+Help: https://docs.oracle.com/error-help/db/ora-03405/
+
+
+not spooling currently
