@@ -1,0 +1,37 @@
+===== 1. Estado de ARCHIVELOG y Fast Recovery Area (FRA) =====
+
+LOG_MODE     FLASHBACK_ON       FORCE_LOGGING
+------------ ------------------ ---------------------------------------
+ARCHIVELOG   NO                 YES
+
+NAME                                                              VALUE
+----------------------------------------------------------------- --------------------------------------------------------------------------------
+db_recovery_file_dest                                             /opt/oracle/oradata/FREE/fra
+db_recovery_file_dest_size                                        4294967296
+log_archive_dest_1
+
+NAME                                                                LIMIT_MB    USED_MB RECLAIMABLE_MB NUMBER_OF_FILES
+----------------------------------------------------------------- ---------- ---------- -------------- ---------------
+/opt/oracle/oradata/FREE/fra                                            4096          0              0               0
+
+FILE_TYPE               PERCENT_SPACE_USED PERCENT_SPACE_RECLAIMABLE NUMBER_OF_FILES
+----------------------- ------------------ ------------------------- ---------------
+ARCHIVED LOG                             0                         0               0
+AUXILIARY DATAFILE COPY                  0                         0               0
+BACKUP PIECE                             0                         0               0
+CONTROL FILE                             0                         0               0
+FLASHBACK LOG                            0                         0               0
+FOREIGN ARCHIVED LOG                     0                         0               0
+IMAGE COPY                               0                         0               0
+REDO LOG                                 0                         0               0
+===== 2. Forzar archivado y comprobar archived redo logs generados =====
+
+ SEQUENCE# NAME                                                                      MB FIRST_CHANGE# NEXT_CHANGE# ARC S
+---------- ----------------------------------------------------------------- ---------- ------------- ------------ --- -
+        14 /opt/oracle/oradata/FREE/fra/FREE/archivelog/2026_12_07/o1_mf_1_1        3.4       5311528      5312407 YES A
+           4_okfsm8hp_.arc
+
+        13 /opt/oracle/product/26ai/dbhomeFree/dbs/arch1_13_1237845575.dbf            0       5311452      5311528 YES A
+        12 /opt/oracle/product/26ai/dbhomeFree/dbs/arch1_12_1237845575.dbf            0       5311443      5311452 YES A
+        11 /opt/oracle/product/26ai/dbhomeFree/dbs/arch1_11_1237845575.dbf            0       5311434      5311443 YES A
+        10 /opt/oracle/product/26ai/dbhomeFree/dbs/arch1_10_1237845575.dbf            0       5311351      5311434 YES A
