@@ -1,0 +1,27 @@
+
+Session altered.
+
+===== 1. Division de hojas (90-10 monotono vs 50-50 aleatorio) =====
+
+CASO				    HOJAS     ALTURA ENTRADAS_HOJA DENSIDAD_APROX_PCT
+------------------------------ ---------- ---------- ------------- ------------------
+T_SPLIT_MONO			       37	   2	       541		148.6
+T_SPLIT_RAND			       65	   2	       308		 84.6
+===== 2. Patron cola (queue pattern): inserciones al final + borrado de procesados =====
+
+CASO				    HOJAS   ENTRADAS
+------------------------------ ---------- ----------
+cola_llena_30050		       56      30050
+
+CASO				    HOJAS   ENTRADAS
+------------------------------ ---------- ----------
+cola_tras_delete_50			1	  50
+cola_degradada_min	       filas=	   1 lecturas l??gicas=     57 f??sicas=    0	   .8 ms
+			       plan: SORT AGGREGATE > INDEX FULL SCAN (MIN/MAX) PK_T_COLA
+===== 3. Remedios: COALESCE / SHRINK SPACE / REBUILD =====
+
+CASO				    HOJAS   ENTRADAS
+------------------------------ ---------- ----------
+cola_tras_coalesce			1	  50
+cola_sana_min		       filas=	   1 lecturas l??gicas=      2 f??sicas=    0	   .3 ms
+			       plan: SORT AGGREGATE > INDEX FULL SCAN (MIN/MAX) PK_T_COLA
