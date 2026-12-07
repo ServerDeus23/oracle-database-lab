@@ -1,0 +1,72 @@
+
+Session altered.
+
+===== 1. Indice unico (INDEX UNIQUE SCAN) =====
+1_unique_email		       filas=	   1 lecturas l??gicas=      4 f??sicas=    0	   .5 ms
+			       plan: TABLE ACCESS BY INDEX ROWID CLIENTE > INDEX UNIQUE SCAN UX_CLI_EMAIL
+
+PL/SQL procedure successfully completed.
+
+===== 2. Indice no unico selectivo (INDEX RANGE SCAN) =====
+2_range_ped_cli 	       filas=	  12 lecturas l??gicas=     15 f??sicas=    0	   .4 ms
+			       plan: TABLE ACCESS BY INDEX ROWID BATCHED PEDIDO > INDEX RANGE SCAN IX_PED_CLIENTE
+
+PL/SQL procedure successfully completed.
+
+===== 3. Indice compuesto: prefijo completo vs salto de prefijo =====
+3a_comp_prefijo 	       filas=	  58 lecturas l??gicas=      4 f??sicas=    0	   .4 ms
+			       plan: TABLE ACCESS BY INDEX ROWID BATCHED CLIENTE > INDEX RANGE SCAN IX_CLI_PAIS_CIUDAD
+
+PL/SQL procedure successfully completed.
+
+3b_comp_sin_pais	       filas=	  58 lecturas l??gicas=     15 f??sicas=    0	   .5 ms
+			       plan: TABLE ACCESS BY INDEX ROWID BATCHED CLIENTE > INDEX SKIP SCAN IX_CLI_PAIS_CIUDAD
+
+PL/SQL procedure successfully completed.
+
+===== 4. Indice cubriente (sin acceso a tabla) =====
+4_cubriente_count	       filas=	   1 lecturas l??gicas=      2 f??sicas=    0	   .3 ms
+			       plan: SORT AGGREGATE > INDEX RANGE SCAN IX_CLI_PAIS_CIUDAD
+
+PL/SQL procedure successfully completed.
+
+===== 5. Indice basado en funcion (LOWER(email)) =====
+5a_sin_fbi		       filas=	   1 lecturas l??gicas=   1339 f??sicas=    0	 27.8 ms
+			       plan: TABLE ACCESS FULL CLIENTE
+
+PL/SQL procedure successfully completed.
+
+
+Index created.
+
+
+PL/SQL procedure successfully completed.
+
+5b_con_fbi		       filas=	   1 lecturas l??gicas=      4 f??sicas=    0	   .2 ms
+			       plan: TABLE ACCESS BY INDEX ROWID BATCHED CLIENTE > INDEX RANGE SCAN IX_TMP_LOWER_EMAIL
+
+PL/SQL procedure successfully completed.
+
+
+Index dropped.
+
+===== 6. Indice BITMAP para filtros combinados de baja cardinalidad =====
+6a_sin_bitmap		       filas=	   1 lecturas l??gicas=   5234 f??sicas=    0	 26.7 ms
+			       plan: SORT AGGREGATE > TABLE ACCESS FULL PEDIDO
+
+PL/SQL procedure successfully completed.
+
+
+Index created.
+
+
+PL/SQL procedure successfully completed.
+
+6b_con_bitmap		       filas=	   1 lecturas l??gicas=      3 f??sicas=    0	   .7 ms
+			       plan: SORT AGGREGATE > BITMAP CONVERSION COUNT > BITMAP INDEX SINGLE VALUE BX_TMP_PED_EST_CAN
+
+PL/SQL procedure successfully completed.
+
+
+Index dropped.
+
