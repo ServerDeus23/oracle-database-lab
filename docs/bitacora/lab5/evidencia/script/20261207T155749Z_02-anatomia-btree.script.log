@@ -1,0 +1,25 @@
+===== 1. Estructura B+ en el diccionario =====
+
+TABLE_NAME INDEX_NAME         UNIQUENES     ALTURA BLOQUES_SEG      HOJAS RAMAS_APROX   ENTRADAS   ENT_HOJA     CLAVES         CF
+---------- ------------------ --------- ---------- ----------- ---------- ----------- ---------- ---------- ---------- ----------
+CLIENTE    IX_CLI_PAIS_CIUDAD NONUNIQUE          2         384        316          67     100000        316        189      44277
+CLIENTE    PK_CLIENTE         UNIQUE             2         256        187          68     100000        535     100000       1330
+CLIENTE    UX_CLI_EMAIL       UNIQUE             3         640        501         138     100000        200     100000      20063
+PEDIDO     IX_PED_CLIENTE     NONUNIQUE          3        2304       2216          87    1000000        451     100816     999043
+PEDIDO     IX_PED_FECHA       NONUNIQUE          3        2816       2653         162    1000000        377    1000000       5204
+PEDIDO     IX_PED_IMPORTE     NONUNIQUE          3        2304       2205          98    1000000        454      48920     998027
+PEDIDO     PK_PEDIDO          UNIQUE             3        2048       1875         172    1000000        533    1000000       5204
+===== 2. Volcado fisico TREEDUMP de PK_PEDIDO =====
+
+LINE_NUMBER PAYLOAD
+----------- -------------------------------------------------------------------------------------------------------------------------------------------------
+         37 ----- begin tree dump
+         38 branch: 0xc93 3219 (0: nrow: 3, level: 2)
+       1917 ----- end tree dump
+===== 3. Volcado fisico TREEDUMP de IX_PED_CLIENTE =====
+
+LINE_NUMBER PAYLOAD
+----------- -------------------------------------------------------------------------------------------------------------------------------------------------
+         40 ----- begin tree dump
+         41 branch: 0xf8b 3979 (0: nrow: 5, level: 2)
+       2263 ----- end tree dump
