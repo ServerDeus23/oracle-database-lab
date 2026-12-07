@@ -62,8 +62,8 @@ REC_CNT=$(echo "$MULT_CHECK" | cut -d'|' -f4)
 
 echo "=== 3. Migraciones, Índices y Objetos en FREEPDB1 ==="
 APP_CHECK=$(docker exec -i oralab-26ai sqlplus -s / as sysdba <<'SQL'
-ALTER SESSION SET CONTAINER = FREEPDB1;
 SET HEADING OFF FEEDBACK OFF PAGESIZE 0
+ALTER SESSION SET CONTAINER = FREEPDB1;
 SELECT (SELECT COUNT(*) FROM tiendasur.schema_version WHERE script_name IN ('V004_carga_masiva_tiendasur.sql','V005_indices_tiendasur.sql')) || '|' ||
        (SELECT COUNT(*) FROM dba_indexes WHERE owner = 'TIENDASUR' AND status <> 'VALID') || '|' ||
        (SELECT COUNT(*) FROM dba_indexes WHERE owner = 'TIENDASUR')
@@ -92,7 +92,7 @@ for step in 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14a 14b 14c 14d 15; do
   fi
 done
 
-BIN_FILES=$(git ls-files | grep -E '\.(dbf|ctl|log|bkp|arc)$' | grep -v '\.script\.log$' || true)
+BIN_FILES=$(git ls-files | grep -E '\.(dbf|ctl|log|bkp|arc)$' | grep -Ev '\.(script|spool)\.log$' || true)
 if [[ -z "$BIN_FILES" ]]; then
   pass "Cero archivos binarios de base de datos rastreados en Git"
 else
