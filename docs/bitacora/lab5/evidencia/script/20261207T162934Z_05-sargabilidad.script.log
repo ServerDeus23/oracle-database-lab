@@ -1,0 +1,60 @@
+
+Session altered.
+
+===== 1. Funcion sobre columna indexada (TRUNC(fecha_pedido) vs rango semiabierto) =====
+1a_no_sarg_trunc	       filas=	   1 lecturas l??gicas=   2670 f??sicas=    0	382.3 ms
+			       plan: SORT AGGREGATE > INDEX FAST FULL SCAN IX_PED_FECHA
+
+PL/SQL procedure successfully completed.
+
+1b_sarg_rango		       filas=	   1 lecturas l??gicas=      5 f??sicas=    0	   .4 ms
+			       plan: SORT AGGREGATE > FILTER > INDEX RANGE SCAN IX_PED_FECHA
+
+PL/SQL procedure successfully completed.
+
+===== 2. Operacion aritmetica sobre columna indexada (importe * 1.21 vs importe > X / 1.21) =====
+2a_no_sarg_arit 	       filas=	   1 lecturas l??gicas=   2222 f??sicas=    0	 82.9 ms
+			       plan: SORT AGGREGATE > INDEX FAST FULL SCAN IX_PED_IMPORTE
+
+PL/SQL procedure successfully completed.
+
+2b_sarg_arit		       filas=	   1 lecturas l??gicas=      7 f??sicas=    0	   .5 ms
+			       plan: SORT AGGREGATE > INDEX RANGE SCAN IX_PED_IMPORTE
+
+PL/SQL procedure successfully completed.
+
+===== 3. Conversion implicita de tipos (id_cliente como texto vs numero) =====
+3a_no_sarg_tipo 	       filas=	   1 lecturas l??gicas=   2232 f??sicas=    0	 88.9 ms
+			       plan: SORT AGGREGATE > INDEX FAST FULL SCAN IX_PED_CLIENTE
+
+PL/SQL procedure successfully completed.
+
+3b_sarg_tipo		       filas=	   1 lecturas l??gicas=      3 f??sicas=    0	   .4 ms
+			       plan: SORT AGGREGATE > INDEX RANGE SCAN IX_PED_CLIENTE
+
+PL/SQL procedure successfully completed.
+
+===== 4. Comodin a la izquierda en LIKE (%cliente4711% vs cliente4711%) =====
+4a_no_sarg_like 	       filas=	   1 lecturas l??gicas=   1339 f??sicas=    0	 15.7 ms
+			       plan: TABLE ACCESS FULL CLIENTE
+
+PL/SQL procedure successfully completed.
+
+4b_sarg_like		       filas=	   1 lecturas l??gicas=      4 f??sicas=    0	   .3 ms
+			       plan: TABLE ACCESS BY INDEX ROWID BATCHED CLIENTE > INDEX RANGE SCAN UX_CLI_EMAIL
+
+PL/SQL procedure successfully completed.
+
+===== 5. Predicado OR entre columnas distintas vs UNION ALL =====
+5a_or_columnas		       filas=	   1 lecturas l??gicas=      8 f??sicas=    0	   .6 ms
+			       plan: TABLE ACCESS BY INDEX ROWID BATCHED CLIENTE > BITMAP CONVERSION TO ROWIDS > BITMAP OR > BITMAP CONVERSION FROM ROWIDS > INDEX RANGE SCAN UX_CLI
+_EMAIL > BITMAP AND > BITMAP CONVERSION FROM ROWIDS > INDEX RANGE SCAN PK_CLIENTE > BITMAP CONVERSION FROM ROWIDS > INDEX RANGE SCAN IX_CLI_PAIS_CIUDAD
+
+PL/SQL procedure successfully completed.
+
+5b_union_all		       filas=	   1 lecturas l??gicas=      7 f??sicas=    0	   .3 ms
+			       plan: UNION-ALL > TABLE ACCESS BY INDEX ROWID CLIENTE > INDEX UNIQUE SCAN UX_CLI_EMAIL > TABLE ACCESS BY INDEX ROWID CLIENTE > INDEX UNIQUE SCAN PK_C
+LIENTE
+
+PL/SQL procedure successfully completed.
+
