@@ -1,0 +1,19 @@
+
+Session altered.
+
+===== 1. Configuracion de UNDO y estadisticas de retencion =====
+
+NAME                                          VALUE
+--------------------------------------------- ----------------------------------------
+undo_management                               AUTO
+undo_retention                                900
+undo_tablespace                               UNDOTBS1
+
+TABLESPACE_NAME                STATUS            MB
+------------------------------ --------- ----------
+UNDOTBS1                       EXPIRED         76.5
+UNDOTBS1                       UNEXPIRED         12
+===== 2. Consistencia de lectura multiversion (MVCC sin bloqueos de lectura) =====
+SCN apertura cursor=5316017 | valor visto por cursor antiguo (MVCC)=100 | valor actual tras COMMIT autonomo=999.99
+===== 3. Prueba medida: UNDO genera REDO (durante DML y durante ROLLBACK) =====
+Redo generado en UPDATE (500 filas, datos+undo)=720296 bytes | Redo generado en ROLLBACK=430848 bytes
