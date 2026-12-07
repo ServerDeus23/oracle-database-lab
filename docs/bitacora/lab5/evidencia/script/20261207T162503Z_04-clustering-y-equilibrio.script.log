@@ -1,0 +1,42 @@
+
+Session altered.
+
+===== 1. Comparacion directa de Clustering Factor (IX_PED_FECHA vs IX_PED_IMPORTE) =====
+
+INDEX_NAME															 LEAF_BLOCKS DISTINCT_KEYS	   CF BLOQUES_TABLA
+-------------------------------------------------------------------------------------------------------------------------------- ----------- ------------- ---------- -------------
+FILAS_TABLA CF_NORMALIZADO
+----------- --------------
+PK_PEDIDO																1875	   1000000	 5204	       5284
+    1000000	    -.0001
+
+IX_PED_FECHA																2653	   1000000	 5204	       5284
+    1000000	    -.0001
+
+IX_PED_IMPORTE																2205	     48920     998027	       5284
+    1000000	      .998
+
+IX_PED_CLIENTE																2216	    100816     999043	       5284
+    1000000	      .999
+
+===== 2. Misma selectividad (~2% = 20.000 filas): buen CF (fecha) vs mal CF (importe) =====
+fecha_2pct_buen_cf	       filas=	   1 lecturas l??gicas=    161 f??sicas=    0	  4.5 ms
+			       plan: SORT AGGREGATE > TABLE ACCESS BY INDEX ROWID BATCHED PEDIDO > INDEX RANGE SCAN IX_PED_FECHA
+importe_2pct_mal_cf	       filas=	   1 lecturas l??gicas=   5234 f??sicas=    0	 33.8 ms
+			       plan: SORT AGGREGATE > TABLE ACCESS FULL PEDIDO
+===== 3. Barrido de selectividad sobre IX_PED_IMPORTE (mal CF) para hallar el break-even =====
+imp_0_1pct		       filas=	   1 lecturas l??gicas=      5 f??sicas=    0	   .8 ms
+			       plan: SORT AGGREGATE > INDEX RANGE SCAN IX_PED_IMPORTE
+imp_0_5pct		       filas=	   1 lecturas l??gicas=     13 f??sicas=    0	   .9 ms
+			       plan: SORT AGGREGATE > INDEX RANGE SCAN IX_PED_IMPORTE
+imp_1_0pct		       filas=	   1 lecturas l??gicas=     24 f??sicas=    0	   .9 ms
+			       plan: SORT AGGREGATE > INDEX RANGE SCAN IX_PED_IMPORTE
+imp_5_0pct		       filas=	   1 lecturas l??gicas=    109 f??sicas=    0	  3.4 ms
+			       plan: SORT AGGREGATE > INDEX RANGE SCAN IX_PED_IMPORTE
+===== 4. Barrido de selectividad sobre IX_PED_FECHA (buen CF) =====
+fec_1_0pct		       filas=	   1 lecturas l??gicas=     83 f??sicas=    0	  2.2 ms
+			       plan: SORT AGGREGATE > TABLE ACCESS BY INDEX ROWID BATCHED PEDIDO > INDEX RANGE SCAN IX_PED_FECHA
+fec_5_0pct		       filas=	   1 lecturas l??gicas=    398 f??sicas=    0	   10 ms
+			       plan: SORT AGGREGATE > TABLE ACCESS BY INDEX ROWID BATCHED PEDIDO > INDEX RANGE SCAN IX_PED_FECHA
+fec_20_pct		       filas=	   1 lecturas l??gicas=   5234 f??sicas=    0	 60.7 ms
+			       plan: SORT AGGREGATE > TABLE ACCESS FULL PEDIDO
