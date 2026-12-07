@@ -1,0 +1,13 @@
+
+===== 1. Tablas: r filas, b bloques, R bytes por fila y bfr =====
+
+===== 2. Índices heredados =====
+
+===== 3. Los sesgos que dan juego a las consultas Q1-Q16 =====
+SELECT 'cliente pais = ES' AS dato, ROUND(100 * AVG(CASE WHEN pais = 'ES' THEN 1 ELSE 0 END), 1) AS pct FROM tiendasur.cliente
+                                                                                                                       *
+ERROR at line 1:
+ORA-00942: table or view "TIENDASUR"."CLIENTE" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
